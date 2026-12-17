@@ -1,18 +1,33 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { CardModule } from 'primeng/card'; // For styling contact cards
-import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
-import { RouterModule } from '@angular/router';
+import { Component, Input } from "@angular/core";
+import { plans } from "../../plans";
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [CommonModule, CardModule, TranslateModule, ButtonModule, RouterModule],
-  templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.css']
+  selector: "app-contact",
+  templateUrl: "./contact.component.html",
 })
 export class ContactComponent {
-  email = 'felix.pelletierf@hotmail.com';
-  phone = '(438) 397-3301'; // Replace with your actual phone
+  @Input() en = false;
+  @Input() plan = "";
+  plans = plans;
+  email = "felix.pelletierf@hotmail.com";
+  status: "idle" | "sending" | "sent" | "error" = "idle";
+
+  async submit(event: Event, form: HTMLFormElement) {
+    event.preventDefault();
+    if (this.status === "sending") return;
+    this.status = "sending";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok) throw new Error();
+      this.status = "sent";
+      form.reset();
+    } catch {
+      this.status = "error";
+    }
+  }
 }

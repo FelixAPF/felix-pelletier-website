@@ -1,13 +1,45 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Développement Web</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="logo.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+<html lang="fr-CA">
+  <head>
+    <meta charset="utf-8" />
+    <title>FP Web | Félix Pelletier</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf7ed" />
+    <link rel="icon" href="/mark.svg" />
+    <link
+      rel="preload"
+      href="/sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/serif.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "FP Web",
+        "url": "https://fp-web.ca/",
+        "founder": { "@type": "Person", "name": "Félix Pelletier" },
+        "areaServed": "Québec",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+14383973301",
+          "email": "felix.pelletierf@hotmail.com",
+          "availableLanguage": ["French", "English"]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
 </html>

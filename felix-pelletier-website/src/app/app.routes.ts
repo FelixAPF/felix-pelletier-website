@@ -1,28 +1,11 @@
-import { Routes } from '@angular/router';
+import { Routes } from "@angular/router";
+import { MainComponent } from "./pages/main/main.component";
 
-// Import your page components
-import { MainComponent } from './pages/main/main.component';
-import { ContactComponent } from './pages/contact/contact.component';
-import { ServicesComponent } from './pages/services/services.component';
-
-export const routes: Routes = [
-  {
-    path: '',
+export const routes: Routes = ["", "services", "contact"].flatMap((page) =>
+  [false, true].map((en) => ({
+    path: [en ? "en" : "", page].filter(Boolean).join("/"),
     component: MainComponent,
-    title: 'Développement Web', // Optional: For browser tab title
-    data: { animation: 'HomePage' } // For route animations
-  },
-  {
-    path: 'services',
-    component: ServicesComponent,
-    title: 'My Services - Felix Pelletier',
-    data: { animation: 'ServicesPage' }
-  },
-  {
-    path: 'contact',
-    component: ContactComponent,
-    title: 'Contact Me - Felix Pelletier',
-    data: { animation: 'ContactPage' }
-  },
-  { path: '**', redirectTo: '', pathMatch: 'full' } // Wildcard route for a 404 or redirect
-];
+    pathMatch: "full" as const,
+    data: { en, page },
+  })),
+);

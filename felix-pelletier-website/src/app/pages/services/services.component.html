@@ -1,38 +1,136 @@
-<div class="animate-fadeInUp pt-24 pb-20 relative z-10">
-  <div class="container mx-auto px-6 mb-16 text-center">
-    <div class="inline-block mb-4 px-4 py-1.5 rounded-full border border-turquoise/30 bg-turquoise/10 text-turquoise text-sm font-medium tracking-wide">
-      System Capabilities
-    </div>
-    <h1 class="text-4xl md:text-6xl font-black mb-6 text-gradient-animated tracking-tighter" [innerHTML]="'SERVICES_PAGE.HEADER_TITLE' | translate"></h1>
-    <p class="text-xl text-gray-400 max-w-2xl mx-auto" [innerHTML]="'SERVICES_PAGE.HEADER_SUBTITLE' | translate"></p>
+<section class="wrap section" id="pricing">
+  <div class="label">
+    <img src="/mark.svg" width="21" height="21" alt="" />{{
+      en ? "Packages & pricing" : "Forfaits et tarifs"
+    }}
   </div>
-
-  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 container mx-auto px-6">
-    <div *ngFor="let service of services; let i = index"
-         class="card group flex flex-col animate-fadeInUp" [style.animation-delay]="i * 100 + 'ms'">
-      
-      <div class="absolute top-0 right-0 w-32 h-32 bg-turquoise/5 rounded-bl-[100px] -z-10 transition-transform duration-700 group-hover:scale-125"></div>
-      
-      <div class="flex-grow relative z-10">
-        <div class="flex items-center mb-6">
-          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-turquoise to-blue-500 flex items-center justify-center mr-5 shadow-lg shadow-turquoise/20 group-hover:shadow-turquoise/40 transition-shadow">
-            <i class="{{service.icon}} text-2xl text-slate-base font-bold"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-white">{{ service.titleKey | translate }}</h3>
-        </div>
-        <p class="text-gray-400 text-base mb-6 leading-relaxed">
-          {{ service.descriptionKey | translate }}
-        </p>
-      </div>
-      
-      <div class="pt-6 border-t border-white/10 mt-auto relative z-10">
-        <h4 class="text-xs font-mono text-turquoise uppercase tracking-widest mb-4"><i class="pi pi-code mr-2"></i>{{ 'SERVICES_PAGE.TECH_HEADING' | translate }}</h4>
-        <div class="flex flex-wrap gap-2">
-          <span *ngFor="let techKey of service.technologyKeys" class="px-3 py-1.5 bg-slate-base/80 border border-white/10 rounded-md text-gray-300 text-xs font-mono shadow-inner group-hover:border-white/20 transition-colors">
-            {{ techKey | translate }}
-          </span>
-        </div>
-      </div>
-    </div>
+  @if (full) {
+    <h1>
+      {{ en ? "Website services" : "Services web" }}
+      <em>{{ en ? "& pricing" : "et tarifs" }}</em>
+    </h1>
+  } @else {
+    <h2>
+      {{ en ? "Choose your" : "Choisissez votre" }}
+      <em>{{ en ? "website." : "site." }}</em>
+    </h2>
+  }
+  <p>
+    {{
+      en
+        ? "Every site includes mobile design and basic search optimization. All prices in CAD."
+        : "Chaque site inclut une version mobile et le référencement naturel de base. Prix en dollars canadiens."
+    }}
+  </p>
+  <div class="plans">
+    @for (plan of plans; track plan.id) {
+      @let copy = en ? plan.en : plan.fr;
+      <article>
+        <h3>{{ copy.name }}</h3>
+        <p>{{ copy.intro }}</p>
+        <small>{{ en ? "One-time build" : "Création initiale" }}</small>
+        <b>{{
+          plan.price
+            ? (en ? "From " : "Dès ") + money(plan.price)
+            : en
+              ? "Custom quote"
+              : "Sur devis"
+        }}</b>
+        <strong
+          >+ {{ !plan.price ? (en ? "from " : "dès ") : ""
+          }}{{ money(plan.monthly) }}{{ en ? "/month" : "/mois" }}</strong
+        >
+        <ul>
+          @for (feature of copy.features; track feature) {
+            <li>{{ feature }}</li>
+          }
+        </ul>
+        <a class="btn" [href]="home + 'contact/?plan=' + plan.id"
+          >{{ en ? "Request a quote" : "Demander un devis" }}
+          <i class="pi pi-arrow-up-right"></i
+        ></a>
+      </article>
+    }
   </div>
-</div>
+  <aside>
+    <h3>
+      {{
+        en ? "What does the monthly fee cover?" : "Que couvre le tarif mensuel?"
+      }}
+    </h3>
+    <p>
+      {{
+        en
+          ? "All three plans include hosting, uptime monitoring and fixes to keep your site running, basic maintenance, and registration and renewal of one standard .ca or .com domain. Premium domains, high traffic and new features are quoted separately."
+          : "Les trois forfaits incluent l’hébergement, la surveillance et les correctifs pour garder votre site en ligne, la maintenance de base ainsi que l’enregistrement et le renouvellement d’un domaine standard .ca ou .com. Les domaines premium, le trafic élevé et les nouvelles fonctionnalités sont facturés sur devis."
+      }}
+    </p>
+  </aside>
+</section>
+@if (full) {
+  <section class="wrap section faq" id="faq">
+    <h2>
+      {{ en ? "Common" : "Questions" }}
+      <em>{{ en ? "questions" : "fréquentes" }}</em>
+    </h2>
+    <details open>
+      <summary>
+        {{ en ? "Do I need a backend?" : "Ai-je besoin d’un back-end?" }}
+      </summary>
+      <p>
+        {{
+          en
+            ? "For a menu, service list or portfolio, a static site is usually enough. Visitors can still call, email or use an external booking link. A custom backend makes sense when your site needs to save private records or manage accounts."
+            : "Pour afficher un menu, des services ou un portfolio, un site statique suffit généralement. Les visiteurs peuvent appeler, écrire ou suivre un lien de réservation externe. Un back-end sur mesure devient utile pour conserver des dossiers privés ou gérer des comptes."
+        }}
+      </p>
+    </details>
+    <details>
+      <summary>
+        {{ en ? "How do we get started?" : "Comment se déroule le projet?" }}
+      </summary>
+      <p>
+        {{
+          en
+            ? "Send your goals, ideal launch date and any existing text or photos. I’ll confirm the scope and price with you before design, development, mobile testing and launch."
+            : "Envoyez vos objectifs, la date de mise en ligne souhaitée et vos textes ou photos. Je confirme avec vous les travaux et le prix avant la conception, le développement, les tests sur mobile et la mise en ligne."
+        }}
+      </p>
+    </details>
+    <details>
+      <summary>
+        {{
+          en
+            ? "Can you improve my existing website?"
+            : "Pouvez-vous améliorer mon site actuel?"
+        }}
+      </summary>
+      <p>
+        {{
+          en
+            ? "Yes. Send the address and tell me where customers get stuck. I can audit the code, redesign pages, improve mobile performance or connect an external API."
+            : "Oui. Envoyez le lien et décrivez les difficultés de vos clients. Je peux auditer le code, revoir le design, améliorer la vitesse sur mobile ou intégrer une API externe."
+        }}
+      </p>
+    </details>
+    <details>
+      <summary>
+        {{
+          en
+            ? "What’s included for Google?"
+            : "Que comprend le référencement Google?"
+        }}
+      </summary>
+      <p>
+        {{
+          en
+            ? "I set up descriptive titles, page descriptions, crawlable links and a sitemap. Where you rank also depends on competition, your content and links to your site."
+            : "Je prépare les titres, les descriptions, les liens internes et le plan du site. Le classement dépend aussi de la concurrence, du contenu et des liens vers votre site."
+        }}
+      </p>
+    </details>
+    <a class="btn" [href]="home + 'contact/'"
+      >{{ en ? "Discuss my project" : "Parler de mon projet" }} ↗</a
+    >
+  </section>
+}
