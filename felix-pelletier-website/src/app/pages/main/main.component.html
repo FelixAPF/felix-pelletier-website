@@ -3,7 +3,7 @@
     <a class="logo" [href]="home"
       ><img src="/mark.svg" alt="" width="37" height="37" />FP Web</a
     >
-    <nav id="nav" [class.open]="menu" (click)="menu = false">
+    <nav id="nav" [class.open]="menu" (click)="closeMenu()">
       <a [href]="home" [class.current]="!page">{{ en ? "Home" : "Accueil" }}</a>
       <a [href]="home + 'services/'" [class.current]="page === 'services'"
         >Services</a
@@ -24,7 +24,7 @@
         aria-label="Menu"
         aria-controls="nav"
         [attr.aria-expanded]="menu"
-        (click)="menu = !menu"
+        (click)="toggleMenu()"
       >
         <i [class]="menu ? 'pi pi-times' : 'pi pi-bars'"></i>
       </button>
@@ -40,15 +40,15 @@
           {{ en ? "Web developer" : "Développeur web" }}
         </div>
         <h1>
-          {{ en ? "Websites" : "Des sites web" }}<br /><em>{{
-            en ? "that sell." : "qui vendent."
+          {{ en ? "Websites" : "Sites web" }}<br /><em>{{
+            en ? "built for you." : "sur mesure."
           }}</em>
         </h1>
         <p>
           {{
             en
-              ? "I build fast, custom websites for small businesses in Québec. From "
-              : "Je crée des sites rapides et sur mesure pour les PME du Québec. Dès "
+              ? "I help Québec businesses turn visitors into clients with fast, responsive websites. From "
+              : "J’aide les PME du Québec à transformer leurs visiteurs en clients. Dès "
           }}<strong>{{
             en
               ? "$" + starter.price + " + $" + starter.monthly + "/month"
@@ -67,31 +67,56 @@
           ></a>
         </div>
       </div>
-      <img
-        class="buddy"
-        src="/buddy.svg"
-        width="560"
-        height="510"
-        alt=""
-        fetchpriority="high"
-      />
-    </section>
-    <div class="band">
-      <div class="wrap">
-        @for (
-          item of en
-            ? ["Web design", "Development", "Google SEO", "Maintenance"]
-            : ["Design web", "Développement", "SEO Google", "Maintenance"];
-          track item
-        ) {
-          <span
-            ><img src="/mark.svg" width="26" height="26" alt="" />{{
-              item
-            }}</span
-          >
-        }
+      <div class="art">
+        <img
+          src="/helix.webp"
+          width="1600"
+          height="1500"
+          alt=""
+          fetchpriority="high"
+        />
       </div>
-    </div>
+    </section>
+  }
+  @if (page !== "contact") {
+    <section
+      class="wrap expertise"
+      [attr.aria-label]="en ? 'Services offered' : 'Services offerts'"
+    >
+      <div>
+        <i class="pi pi-pen-to-square"></i>
+        <h3>{{ en ? "Web design" : "Design web" }}</h3>
+        <p>
+          {{
+            en
+              ? "Custom layouts that make your brand easy to recognize."
+              : "Une identité visuelle à votre image, du premier écran au formulaire."
+          }}
+        </p>
+      </div>
+      <div>
+        <i class="pi pi-code"></i>
+        <h3>{{ en ? "Development" : "Développement" }}</h3>
+        <p>
+          {{
+            en
+              ? "Fast websites and web apps for desktop and mobile."
+              : "Des sites et applications rapides sur mobile et ordinateur."
+          }}
+        </p>
+      </div>
+      <div>
+        <i class="pi pi-chart-line"></i>
+        <h3>{{ en ? "Search optimization" : "Référencement SEO" }}</h3>
+        <p>
+          {{
+            en
+              ? "Page structure and content that help customers find you on Google."
+              : "Des pages structurées pour aider vos clients à vous trouver sur Google."
+          }}
+        </p>
+      </div>
+    </section>
   }
   @if (page === "contact") {
     <app-contact [en]="en" [plan]="routePlan" />

@@ -31,6 +31,12 @@ export class MainComponent {
     );
   }
   menu = false;
+  closeMenu(): void {
+    this.menu = false;
+  }
+  toggleMenu(): void {
+    this.menu = !this.menu;
+  }
   year = new Date().getFullYear();
 
   constructor() {
