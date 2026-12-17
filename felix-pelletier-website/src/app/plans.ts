@@ -25,7 +25,7 @@ export const plans = [
   },
   {
     id: "business",
-    price: 749,
+    price: 489,
     monthly: 25,
     fr: {
       name: "Site vitrine",
